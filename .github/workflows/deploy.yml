@@ -31,6 +31,13 @@ jobs:
       - name: Copy .env
         run: cp .env.example .env
 
+        - name: Setup SQLite
+        run: touch database/database.sqlite
+
+        - name: Configure environment
+        run: echo "DB_CONNECTION=sqlite" >> .env
+            echo "DB_DATABASE=$(pwd)/database/database.sqlite" >> .env
+
       - name: Generate app key
         run: php artisan key:generate
 
